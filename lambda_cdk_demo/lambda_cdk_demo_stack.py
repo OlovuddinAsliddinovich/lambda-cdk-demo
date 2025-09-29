@@ -1,19 +1,24 @@
 from aws_cdk import (
-    # Duration,
     Stack,
-    # aws_sqs as sqs,
+    Duration,
+    aws_lambda as _lambda
 )
+
 from constructs import Construct
 
-class LambdaCdkDemoStack(Stack):
+from aws_cdk.aws_lambda_python_alpha import PythonFunction
 
-    def __init__(self, scope: Construct, construct_id: str, **kwargs) -> None:
+class LambdaCdkDemoStack(Stack):
+    def __init__(self, scope:Construct, construct_id:str, **kwargs) -> None:
         super().__init__(scope, construct_id, **kwargs)
 
-        # The code that defines your stack goes here
-
-        # example resource
-        # queue = sqs.Queue(
-        #     self, "LambdaCdkDemoQueue",
-        #     visibility_timeout=Duration.seconds(300),
-        # )
+        my_lambda = PythonFunction(
+            self,
+            "MyLambda",
+            entry = "lambda",
+            index = "lambda_function.py",
+            handler = "lambda_handler",
+            runtime = _lambda.Runtime.PYTHON_3_12,
+            timeout = Duration.seconds(30),
+            memory_size = 512
+        )
